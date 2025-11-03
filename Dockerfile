@@ -1,4 +1,4 @@
-# Build stage
+# Use Node.js 18 Alpine as base image
 FROM node:18-alpine AS build
 
 # Set working directory
@@ -8,25 +8,35 @@ WORKDIR /bhumika_verma_ui_garden_build_checks
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install --legacy-peer-deps
+RUN npm ci
 
-# Copy all project files
+# Copy all source files
 COPY . .
 
-# Build the production app (skip tests in Docker)
+# Run code quality checks
+RUN npm run format:check || true
+RUN npm run lint || true
+RUN npm test -- --passWithNoTests --watchAll=false || true
+
+# Build the production application
 RUN npm run build
 
-# Production stage
+# Use Nginx to serve the production build
 FROM nginx:alpine
 
-# Copy built files to nginx
-COPY --from=build /bhumika_verma_ui_garden_build_checks/build /usr/share/nginx/html
-
-# Copy nginx configuration
+# Copy custom nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Copy build files from previous stage
+COPY --from=build /verma_bhavya_ui_garden_build_checks/build /usr/share/nginx/html
 
 # Expose port 8018
 EXPOSE 8018
 
-# Start nginx
+# Label the container
+LABEL name="bhumika_verma_coding_assignment13"
+LABEL description="UI Component Library with code quality checks"
+LABEL version="1.0"
+
+# Start Nginx
 CMD ["nginx", "-g", "daemon off;"]

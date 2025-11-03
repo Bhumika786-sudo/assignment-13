@@ -1,43 +1,93 @@
-# Getting Started with Component Library (React + Storybook)
+# bhumika_verma_UI_Garden_Build_Checks
 
-This project was built using **Create React App** and **Storybook** to create a reusable **UI Component Library**.  
-The library demonstrates responsive and tested components such as Buttons, Labels, Text, Tables, and more.
+## Overview
+UI Component Library with automated code quality checks using Husky pre-commit hooks and GitHub Actions CI/CD pipeline. Runs on Docker at localhost:8018.
 
----
+## Quick Start
 
-In the project directory, you can run:
+### Build Docker Image
+```
+docker build -t bhumika_verma_coding_assignment13 .
+```
 
-### `npm start`
+### Run Container
+```
+docker run -d -p 8018:8018 --name verma_bhavya_coding_assignment13 verma_bhavya_coding_assignment13
+```
 
-Runs the app in the development mode.  
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.  
+### Access Application
+http://localhost:8018
 
-The page will reload if you make edits, and you will also see any lint errors in the console.
-
----
-
-### `npm run storybook`
-
-Runs **Storybook**, where you can preview and interact with components.  
-Open [http://localhost:6006](http://localhost:6006) to view it in the browser.
-
-Storybook provides:
-- Visual display of each component
-- Controls to modify props (text, color, disabled, etc.)
-- Live preview of component changes
+### Stop Container
+```
+docker stop bhumika_verma_coding_assignment13
+docker rm bhumika_verma_coding_assignment13
+```
 
 
 
-### `npm test`
+### Install Dependencies
+```
+npm install
+npm run prepare
+```
 
-Launches the test runner in the interactive watch mode.  
-Each component includes **two Jest tests**:
-1. Verifies the component renders correctly  
-2. Verifies the component shows a disabled style (greyed out + not clickable)
+### Run Development Server
+```
+npm start
+```
 
-Example test:
-```tsx
-test('renders the Button component', () => {
-  render(<Button content="Click Me" />);
-  expect(screen.getByRole('button', { name: /click me/i })).toBeVisible();
-});
+## Features
+- Prettier code formatting checks
+- ESLint code quality validation
+- Pre-commit hooks with Husky
+- Automated test execution
+- GitHub Actions CI/CD pipeline
+
+## Pre-commit Checks
+Every commit automatically runs:
+1. Prettier formatting check
+2. ESLint validation
+3. All tests
+
+If any check fails, commit is blocked.
+
+### Manual Commands
+```
+npm run format:check
+npm run lint
+npm test
+```
+
+## GitHub Actions
+Runs automatically on push/pull request:
+- Installs dependencies
+- Runs Prettier checks
+- Runs ESLint checks
+- Runs all tests
+- Builds production app
+
+## Docker Details
+- Container Name: verma_bhavya_coding_assignment13
+- Working Directory: /bhumika_verma_ui_garden_build_checks
+- Port: 8018
+
+## Troubleshooting
+
+### Pre-commit hooks not working
+```
+npm run prepare
+chmod +x .husky/pre-commit
+```
+
+### Port already in use
+```
+docker stop $(docker ps -q --filter "publish=8018")
+```
+
+### Docker build fails
+```
+docker system prune -a
+docker build --no-cache -t bhumika_verma_coding_assignment13 .
+```
+
